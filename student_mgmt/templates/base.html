@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+</head>
+<body>
+    <nav class="navbar is-primary" role="navigation">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="{% url 'students:list' %}">StudentMgmt</a>
+        </div>
+        <div class="navbar-menu">
+            <div class="navbar-end">
+                {% if user.is_authenticated %}
+                    <div class="navbar-item">Hello, {{ user.username }}</div>
+                    <a class="navbar-item" href="{% url 'accounts:logout' %}">Logout</a>
+                {% else %}
+                    <a class="navbar-item" href="{% url 'accounts:login' %}">Login</a>
+                    <a class="navbar-item" href="{% url 'accounts:register' %}">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <section class="section">
+        <div class="container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="notification is-info">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Delete student{% endblock %}
+{% block content %}
+<h1 class="title">Delete student</h1>
+<p>Are you sure you want to delete <strong>{{ student }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button class="button is-danger" type="submit">Yes, delete</button>
+    <a class="button" href="{% url 'students:list' %}">Cancel</a>
+</form>
+{% endblock %}

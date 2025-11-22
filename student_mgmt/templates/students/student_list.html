@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="level">
+    <div class="level-left">
+        <h1 class="title">Students</h1>
+    </div>
+    <div class="level-right">
+        <a class="button is-link" href="{% url 'students:create' %}">Add student</a>
+    </div>
+</div>
+<form method="get" class="mb-4">
+    <div class="field has-addons">
+        <div class="control">
+            <input class="input" type="text" name="q" value="{{ query }}" placeholder="Search by name or roll number">
+        </div>
+        <div class="control">
+            <button class="button is-info" type="submit">Search</button>
+        </div>
+    </div>
+</form>
+<table class="table is-fullwidth is-striped">
+    <thead>
+        <tr>
+            <th>Roll</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.roll_number }}</td>
+            <td><a href="{% url 'students:detail' s.pk %}">{{ s.first_name }} {{ s.last_name }}</a></td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.department }}</td>
+            <td>
+                <a class="button is-small" href="{% url 'students:update' s.pk %}">Edit</a>
+                <a class="button is-small is-danger" href="{% url 'students:delete' s.pk %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No students found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

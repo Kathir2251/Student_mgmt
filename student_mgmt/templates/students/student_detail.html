@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Student detail{% endblock %}
+{% block content %}
+<h1 class="title">{{ student.first_name }} {{ student.last_name }}</h1>
+<ul>
+    <li><strong>Roll:</strong> {{ student.roll_number }}</li>
+    <li><strong>Email:</strong> {{ student.email }}</li>
+    <li><strong>Department:</strong> {{ student.department }}</li>
+    <li><strong>Date of birth:</strong> {{ student.date_of_birth }}</li>
+    <li><strong>Created by:</strong> {{ student.created_by }}</li>
+    <li><strong>Created at:</strong> {{ student.created_at }}</li>
+</ul>
+<a class="button is-link" href="{% url 'students:update' student.pk %}">Edit</a>
+<a class="button" href="{% url 'students:list' %}">Back</a>
+{% endblock %}
